@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everysight — Type Scale</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue-black: #111723;
+    --dark-blue: #101F3D;
+    --white: #FFFFFF;
+    --grey-1: #EEEEEE;
+    --grey-2: #DDDDDD;
+    --grey-3: #CCCCCC;
+    --yellow: #EBEB70;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --border: var(--grey-1);
+    --meta-color: var(--grey-3);
+    --ctrl-border: var(--grey-2);
+  }
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--blue-black);
+    padding: 48px 64px;
+    max-width: 1140px;
+    margin: 0 auto;
+    transition: background 0.2s, color 0.2s;
+  }
+  .doc-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--grey-2);
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+  }
+  .doc-header .brand { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .doc-header .doc-title { font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-3); }
+  .global-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 40px; }
+  .global-controls .ctrl-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-3); margin-right: 4px; }
+  .theme-btn {
+    font-family: var(--font); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 6px 14px; border: 1px solid var(--grey-2);
+    border-radius: 4px; cursor: pointer; background: transparent; color: inherit; transition: all 0.15s;
+  }
+  .theme-btn.active { background: var(--dark-blue); color: var(--white); border-color: var(--dark-blue); }
+  .scale-row {
+    border-top: 1px solid var(--border); padding: 28px 0;
+    display: grid; grid-template-columns: 160px 1fr; gap: 0; align-items: start;
+  }
+  .scale-row:last-child { border-bottom: 1px solid var(--border); }
+  .scale-meta { padding-top: 2px; }
+  .scale-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--meta-color); margin-bottom: 6px; }
+  .scale-spec { font-size: 10px; font-weight: 500; color: var(--meta-color); margin-top: 8px; line-height: 1.8; }
+  .sample { transition: all 0.1s; }
+  .sample.display  { letter-spacing: -0.02em; }
+  .sample.h1       { letter-spacing: -0.015em; }
+  .sample.h2       { letter-spacing: -0.01em; }
+  .sample.h3       { letter-spacing: -0.005em; }
+  .sample.eyebrow  { letter-spacing: 0.18em; text-transform: uppercase; }
+  body.dark { --border: #1e2a3a; --meta-color: #4a5a6a; --ctrl-border: #2a3a4a; background: var(--blue-black); color: var(--white); }
+  body.dark .theme-btn.active { background: var(--white); color: var(--blue-black); border-color: var(--white); }
+  body.dark .doc-header { border-color: #1e2a3a; }
+  body.darkblue { --border: #1a2f54; --meta-color: #3a5272; --ctrl-border: #1a2f54; background: var(--dark-blue); color: var(--white); }
+  body.darkblue .theme-btn.active { background: var(--white); color: var(--dark-blue); border-color: var(--white); }
+  body.darkblue .doc-header { border-color: #1a2f54; }
+
+  body.dark .logo-dark, body.darkblue .logo-dark { display: none !important; }
+  body.dark .logo-white, body.darkblue .logo-white { display: flex !important; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <div style="height:15px;display:flex;align-items:center;"><span class="logo-dark" style="display:flex;"><svg id="Layer_2" style="height:15px;width:auto;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432.07 30.74"><g id="Layer_1-2"><polygon fill="#101f3d" fill-rule="evenodd" points="67.77 30.74 61.81 30.74 61.53 30.21 44.78 0 51.5 0 51.8 .53 64.81 24.12 78.11 0 84.81 0 67.77 30.74 67.77 30.74"/><polygon fill="#101f3d" fill-rule="evenodd" points="216.1 .08 203.39 12.93 190.68 .08 182.61 .08 200.45 18.04 200.45 30.74 206.37 30.74 206.37 18.04 224.19 .08 216.1 .08 216.1 .08"/><polygon fill="#101f3d" fill-rule="evenodd" points="288.53 30.74 282.6 30.74 282.6 0 288.53 0 288.53 30.74 288.53 30.74"/><path fill="#101f3d" fill-rule="evenodd" d="M176.01,30.74l-7.26-12.26c.2-.09.44-.18.66-.27,3-1.29,4.59-3.65,4.59-6.79v-2.33C174,3.2,172.32,0,163.46,0h-23.83v30.73h5.91v-11.45h17.31l6.75,11.45h6.42ZM145.53,5.18h16.55c5.76,0,6.03,1.09,6.03,3.21v2.59c0,1.71-.39,3.12-5.1,3.12h-17.49V5.18h0Z"/><path fill="#101f3d" fill-rule="evenodd" d="M256.43,12.61h-11.24c-5.99,0-5.99-1.16-5.99-3.47,0-3.44,1.24-4,8.95-4l18.03-.16.08-4.96h-19.98c-7.8,0-12.63,1.5-12.63,8.85,0,8.74,5.62,9.14,16.39,9.14h7.22c4.7,0,5.13.9,5.13,3.43,0,2.99-.55,4.19-6.14,4.19h-22.49v5.1h21.91c4.6,0,12.27,0,12.27-8.4v-1.82c0-7.08-6.57-7.9-11.5-7.9h0Z"/><polygon fill="#101f3d" fill-rule="evenodd" points="382.72 0 382.72 12.68 358.08 12.68 358.08 0 351.96 0 351.96 30.74 358.08 30.74 358.08 18.06 382.77 18.06 382.77 28.51 382.77 29.64 382.77 30.74 387.77 30.74 387.77 0 382.72 0 382.72 0"/><polygon fill="#101f3d" fill-rule="evenodd" points="397.16 0 397.16 5.38 411.58 5.38 411.58 30.74 417.66 30.74 417.66 5.38 432.07 5.38 432.07 0 397.16 0 397.16 0"/><polygon fill="#101f3d" fill-rule="evenodd" points="107.13 18 120.82 18 126.53 18 126.53 17.68 126.53 12.74 107.13 12.74 107.13 18 107.13 18"/><path fill="#101f3d" fill-rule="evenodd" d="M101.67,25.44h-.75v-.03c-3.35-.17-4.7-1.56-4.7-4.8v-10.49c0-3.48,1.52-4.84,5.45-4.84h24.73C125.06,1.79,121.42.02,115.56.02h-14.28c-7.73,0-11.03,3.45-11.03,11.53v7.63c0,8.08,3.3,11.52,11.03,11.52h15.58c5.28,0,8.31-1.54,9.67-5.27h-24.86Z"/><polygon fill="#101f3d" fill-rule="evenodd" points="16.89 18.02 30.57 18.02 36.28 18.02 36.28 17.68 36.28 12.76 16.89 12.76 16.89 18.02 16.89 18.02"/><path fill="#101f3d" fill-rule="evenodd" d="M11.41,25.47h-.76v-.04c-3.36-.19-4.7-1.57-4.7-4.81v-10.49c0-3.48,1.52-4.84,5.46-4.84h9.8s1.68,0,1.68,0h13.25C34.81,1.8,31.17.03,25.3.03h-14.27C3.31.03,0,3.49,0,11.57v7.63c0,8.08,3.31,11.54,11.03,11.54h15.58c5.28,0,8.3-1.56,9.67-5.26H11.41Z"/><path fill="#101f3d" fill-rule="evenodd" d="M319.11,19.67h14.33v1.73c0,2.91-1.45,4.08-5.02,4.08h-14.77c-3.94,0-5.47-1.36-5.47-4.85v-10.5c0-3.48,1.53-4.84,5.47-4.84h9.79c2.24,0,3.95.02,5.29.11h9.71c-1.29-3.57-4.95-5.38-10.91-5.38h-14.27c-7.76,0-11.06,3.45-11.06,11.53v7.64c0,8.1,3.3,11.55,11.06,11.55h15.57c7.61,0,10.54-3.2,10.54-11.38v-4.96h-20.27v5.27h0Z"/></g></svg></span><span class="logo-white" style="display:none;"><svg id="Layer_2" style="height:15px;width:auto;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432.07 30.74"><g id="Layer_1-2"><polygon fill="#ffffff" fill-rule="evenodd" points="67.77 30.74 61.81 30.74 61.53 30.21 44.78 0 51.5 0 51.8 .53 64.81 24.12 78.11 0 84.81 0 67.77 30.74 67.77 30.74"/><polygon fill="#ffffff" fill-rule="evenodd" points="216.1 .08 203.39 12.93 190.68 .08 182.61 .08 200.45 18.04 200.45 30.74 206.37 30.74 206.37 18.04 224.19 .08 216.1 .08 216.1 .08"/><polygon fill="#ffffff" fill-rule="evenodd" points="288.53 30.74 282.6 30.74 282.6 0 288.53 0 288.53 30.74 288.53 30.74"/><path fill="#ffffff" fill-rule="evenodd" d="M176.01,30.74l-7.26-12.26c.2-.09.44-.18.66-.27,3-1.29,4.59-3.65,4.59-6.79v-2.33C174,3.2,172.32,0,163.46,0h-23.83v30.73h5.91v-11.45h17.31l6.75,11.45h6.42ZM145.53,5.18h16.55c5.76,0,6.03,1.09,6.03,3.21v2.59c0,1.71-.39,3.12-5.1,3.12h-17.49V5.18h0Z"/><path fill="#ffffff" fill-rule="evenodd" d="M256.43,12.61h-11.24c-5.99,0-5.99-1.16-5.99-3.47,0-3.44,1.24-4,8.95-4l18.03-.16.08-4.96h-19.98c-7.8,0-12.63,1.5-12.63,8.85,0,8.74,5.62,9.14,16.39,9.14h7.22c4.7,0,5.13.9,5.13,3.43,0,2.99-.55,4.19-6.14,4.19h-22.49v5.1h21.91c4.6,0,12.27,0,12.27-8.4v-1.82c0-7.08-6.57-7.9-11.5-7.9h0Z"/><polygon fill="#ffffff" fill-rule="evenodd" points="382.72 0 382.72 12.68 358.08 12.68 358.08 0 351.96 0 351.96 30.74 358.08 30.74 358.08 18.06 382.77 18.06 382.77 28.51 382.77 29.64 382.77 30.74 387.77 30.74 387.77 0 382.72 0 382.72 0"/><polygon fill="#ffffff" fill-rule="evenodd" points="397.16 0 397.16 5.38 411.58 5.38 411.58 30.74 417.66 30.74 417.66 5.38 432.07 5.38 432.07 0 397.16 0 397.16 0"/><polygon fill="#ffffff" fill-rule="evenodd" points="107.13 18 120.82 18 126.53 18 126.53 17.68 126.53 12.74 107.13 12.74 107.13 18 107.13 18"/><path fill="#ffffff" fill-rule="evenodd" d="M101.67,25.44h-.75v-.03c-3.35-.17-4.7-1.56-4.7-4.8v-10.49c0-3.48,1.52-4.84,5.45-4.84h24.73C125.06,1.79,121.42.02,115.56.02h-14.28c-7.73,0-11.03,3.45-11.03,11.53v7.63c0,8.08,3.3,11.52,11.03,11.52h15.58c5.28,0,8.31-1.54,9.67-5.27h-24.86Z"/><polygon fill="#ffffff" fill-rule="evenodd" points="16.89 18.02 30.57 18.02 36.28 18.02 36.28 17.68 36.28 12.76 16.89 12.76 16.89 18.02 16.89 18.02"/><path fill="#ffffff" fill-rule="evenodd" d="M11.41,25.47h-.76v-.04c-3.36-.19-4.7-1.57-4.7-4.81v-10.49c0-3.48,1.52-4.84,5.46-4.84h9.8s1.68,0,1.68,0h13.25C34.81,1.8,31.17.03,25.3.03h-14.27C3.31.03,0,3.49,0,11.57v7.63c0,8.08,3.31,11.54,11.03,11.54h15.58c5.28,0,8.3-1.56,9.67-5.26H11.41Z"/><path fill="#ffffff" fill-rule="evenodd" d="M319.11,19.67h14.33v1.73c0,2.91-1.45,4.08-5.02,4.08h-14.77c-3.94,0-5.47-1.36-5.47-4.85v-10.5c0-3.48,1.53-4.84,5.47-4.84h9.79c2.24,0,3.95.02,5.29.11h9.71c-1.29-3.57-4.95-5.38-10.91-5.38h-14.27c-7.76,0-11.06,3.45-11.06,11.53v7.64c0,8.1,3.3,11.55,11.06,11.55h15.57c7.61,0,10.54-3.2,10.54-11.38v-4.96h-20.27v5.27h0Z"/></g></svg></span></div>
+  <span class="doc-title">Type Scale — Plus Jakarta Sans</span>
+</div>
+<div class="global-controls">
+  <span class="ctrl-label">Background</span>
+  <button class="theme-btn active" onclick="setTheme('light',this)">White</button>
+  <button class="theme-btn" onclick="setTheme('dark',this)">Blue/Black</button>
+  <button class="theme-btn" onclick="setTheme('darkblue',this)">Dark Blue</button>
+</div>
+<div id="scaleContainer"></div>
+<script>
+const scale = [
+  { label:'Display',     cls:'display', size:80,  weight:'300', lh:1.10, sample:'Looking up. That\'s where it starts.' },
+  { label:'Heading 1',  cls:'h1',      size:48,  weight:'700', lh:1.15, sample:'Technology that disappears into life.' },
+  { label:'Heading 2',  cls:'h2',      size:36,  weight:'400', lh:1.20, sample:'Built for how you already move through the world.' },
+  { label:'Heading 3',  cls:'h3',      size:28,  weight:'700', lh:1.30, sample:'Present when you need it. Invisible when you don\'t.' },
+  { label:'Heading 4',  cls:'h4',      size:22,  weight:'600', lh:1.35, sample:'Eyewear first. Tech second.' },
+  { label:'Eyebrow',    cls:'eyebrow', size:11,  weight:'800', lh:1.40, sample:'Brand & Design System' },
+  { label:'Body Large', cls:'body-lg', size:18,  weight:'400', lh:1.60, sample:'We don\'t give you more to look at. We give you the world back. Every experience is designed to get out of your way — so you can stay in yours.' },
+  { label:'Body',       cls:'body',    size:16,  weight:'400', lh:1.70, sample:'Everysight glasses are built to fit naturally into how you already see the world. No learning curve. No adaptation period. Just a slightly better version of every moment you were already going to have.' },
+  { label:'Caption',    cls:'caption', size:13,  weight:'400', lh:1.50, sample:'Compatible with prescription lenses. Available in standard and wide IPD configurations.' },
+];
+function render() {
+  const container = document.getElementById('scaleContainer');
+  container.innerHTML = '';
+  scale.forEach((s) => {
+    const row = document.createElement('div');
+    row.className = 'scale-row';
+    row.innerHTML = `
+      <div class="scale-meta">
+        <div class="scale-label">${s.label}</div>
+        <div class="scale-spec">
+          ${s.size}px · ${s.weight} · LH ${s.lh.toFixed(2)}
+        </div>
+      </div>
+      <div>
+        <p class="sample ${s.cls}" style="font-size:${s.size}px; font-weight:${s.weight}; line-height:${s.lh};">${s.sample}</p>
+      </div>
+    `;
+    container.appendChild(row);
+  });
+}
+function setTheme(theme, btn) {
+  document.body.className = theme === 'light' ? '' : theme;
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+render();
+</script>
+</body>
+</html>
