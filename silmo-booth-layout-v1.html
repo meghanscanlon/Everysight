@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silmo booth — layout study</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --navy: #101F3D;
+    --near-black: #111723;
+    --white: #FFFFFF;
+    --sky-1: #101F3D;
+    --sky-4: #7FA8D9;
+    --border: #E3E3DD;
+    --text-secondary: #5B5F6B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #FAFAF8;
+    color: var(--near-black);
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+  }
+
+  .framing {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  .framing strong { font-weight: 600; }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 40px 0 14px;
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 560px;
+    background: #F1F0EA;
+    border-radius: 10px;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    border: 1px solid var(--border);
+  }
+
+  #labels { position: absolute; inset: 0; pointer-events: none; }
+  #stage canvas { display: block; width: 100% !important; height: 100% !important; }
+  .lbl {
+    position: absolute;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--near-black);
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 7px;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 10px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  ul.checklist {
+    list-style: none;
+    margin-top: 8px;
+  }
+  ul.checklist li {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  ul.checklist li:last-child { border-bottom: none; }
+  .tag {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    height: fit-content;
+  }
+  .tag.confirm { background: #E6F1FB; color: #185FA5; }
+  .tag.open { background: #FAEEDA; color: #854F0B; }
+
+  footer {
+    margin-top: 48px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Everysight &middot; Silmo Paris 2026</div>
+  <h1>Booth layout study</h1>
+  <div class="subtitle">Stand U-054 &middot; 27m&sup2; (6m &times; 4.5m) &middot; Hall 6</div>
+
+  <div class="framing">
+    This is a <strong>massing and layout study</strong> to align on before we move into graphics, materials, and fabrication detail. Nothing here is final &mdash; drag the model below to look around, and use the questions at the bottom to flag anything that needs to change.
+  </div>
+
+  <h2>The layout, in 3D</h2>
+  <div class="stage" id="stage">
+    <div id="labels"></div>
+  </div>
+  <div class="legend">
+    <span><span class="swatch" style="background:#378ADD"></span>East wall</span>
+    <span><span class="swatch" style="background:#D85A30"></span>South wall</span>
+    <span><span class="swatch" style="background:#1D9E75"></span>NW tower</span>
+    <span><span class="swatch" style="background:#7F77DD"></span>SW counter</span>
+    <span><span class="swatch" style="background:#EF9F27"></span>Glasses podiums</span>
+    <span><span class="swatch" style="background:#D4537E;opacity:0.6"></span>Seating area</span>
+  </div>
+  <div class="hint">Click and drag to rotate the model.</div>
+
+  <h2>Key dimensions</h2>
+  <table>
+    <tr><th>Element</th><th>Size</th><th>Notes</th></tr>
+    <tr><td>East wall</td><td>4.5m long, 2.5m tall</td><td>Full wall &mdash; hero brand moment, single graphic</td></tr>
+    <tr><td>South wall</td><td>2m long, 2.5m tall</td><td>Flush corner with East wall</td></tr>
+    <tr><td>NW tower</td><td>0.71m sq (28in), 3m tall</td><td>Marquis moment, taller than the walls to stand out</td></tr>
+    <tr><td>SW counter</td><td>L-shaped, counter height</td><td>Walk-up demo counter, faces outward to View C</td></tr>
+    <tr><td>Glasses podiums (x2)</td><td>22in W &times; 18in D, 4ft tall</td><td>Standing forward of the East wall</td></tr>
+    <tr><td>Seating area</td><td>2m &times; 2.7m</td><td>SE corner, against both walls</td></tr>
+  </table>
+
+  <footer>Layout study &middot; not final &middot; dimensions in meters unless noted</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const stage = document.getElementById('stage');
+  const labelsEl = document.getElementById('labels');
+  function getSize(){ return {w: stage.clientWidth, h: stage.clientHeight}; }
+  let {w:W, h:H} = getSize();
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, W/H, 0.1, 100);
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(W, H, false);
+  renderer.setPixelRatio(window.devicePixelRatio || 1);
+  stage.insertBefore(renderer.domElement, labelsEl);
+
+  function handleResize(){
+    const s = getSize();
+    W = s.w; H = s.h;
+    camera.aspect = W/H;
+    camera.updateProjectionMatrix();
+    renderer.setSize(W, H, false);
+  }
+  window.addEventListener('resize', handleResize);
+  requestAnimationFrame(handleResize);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  const dl = new THREE.DirectionalLight(0xffffff, 0.55);
+  dl.position.set(5, 8, 5);
+  scene.add(dl);
+
+  const floorGeo = new THREE.PlaneGeometry(6, 4.5);
+  const floorMat = new THREE.MeshStandardMaterial({color:0xe8e6de, side:THREE.DoubleSide});
+  const floor = new THREE.Mesh(floorGeo, floorMat);
+  floor.rotation.x = -Math.PI/2;
+  scene.add(floor);
+  const grid = new THREE.GridHelper(6, 12, 0xbdbbb2, 0xd6d4ca);
+  grid.position.y = 0.01;
+  scene.add(grid);
+
+  const wallH = 2.5;
+
+  const eastGeo = new THREE.BoxGeometry(4.5, wallH, 0.08);
+  const eastMat = new THREE.MeshStandardMaterial({color:0x378ADD});
+  const eastWall = new THREE.Mesh(eastGeo, eastMat);
+  eastWall.position.set(3, wallH/2, 0);
+  eastWall.rotation.y = Math.PI/2;
+  scene.add(eastWall);
+
+  const southGeo = new THREE.BoxGeometry(2, wallH, 0.08);
+  const southMat = new THREE.MeshStandardMaterial({color:0xD85A30});
+  const southWall = new THREE.Mesh(southGeo, southMat);
+  southWall.position.set(2, wallH/2, 2.25);
+  scene.add(southWall);
+
+  const towerSize = 0.71;
+  const towerH = 3;
+  const towerGeo = new THREE.BoxGeometry(towerSize, towerH, towerSize);
+  const towerMat = new THREE.MeshStandardMaterial({color:0x1D9E75});
+  const tower = new THREE.Mesh(towerGeo, towerMat);
+  tower.position.set(-2.65, towerH/2, -1.9);
+  scene.add(tower);
+
+  const counterH = 1.05;
+  const counterMat = new THREE.MeshStandardMaterial({color:0x7F77DD});
+  const legA = new THREE.Mesh(new THREE.BoxGeometry(1.3, counterH, 0.6), counterMat);
+  legA.position.set(-1.85, counterH/2, 1.45);
+  scene.add(legA);
+  const legB = new THREE.Mesh(new THREE.BoxGeometry(0.6, counterH, 1.3), counterMat);
+  legB.position.set(-2.2, counterH/2, 1.1);
+  scene.add(legB);
+
+  const podW = 0.559, podD = 0.457, podH = 1.22;
+  const podMat = new THREE.MeshStandardMaterial({color:0xEF9F27});
+  const podGeo = new THREE.BoxGeometry(podD, podH, podW);
+  const pod1 = new THREE.Mesh(podGeo, podMat);
+  pod1.position.set(2.75, podH/2, -1.78);
+  scene.add(pod1);
+  const pod2 = new THREE.Mesh(podGeo, podMat);
+  pod2.position.set(2.75, podH/2, -0.92);
+  scene.add(pod2);
+
+  const zoneMat = new THREE.MeshStandardMaterial({color:0xD4537E, transparent:true, opacity:0.35});
+  const zone = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 2.7), zoneMat);
+  zone.rotation.x = -Math.PI/2;
+  zone.position.set(2.0, 0.02, 0.9);
+  scene.add(zone);
+
+  const labelDefs = [
+    {pos:new THREE.Vector3(3,1.3,0), text:"East wall"},
+    {pos:new THREE.Vector3(2,1.3,2.25), text:"South wall"},
+    {pos:new THREE.Vector3(-2.65,towerH+0.3,-1.9), text:"NW tower"},
+    {pos:new THREE.Vector3(-1.85,counterH+0.25,1.75), text:"SW counter"},
+    {pos:new THREE.Vector3(2.0,0.3,0.9), text:"Seating area"}
+  ];
+  labelDefs.forEach(d=>{
+    const div = document.createElement('div');
+    div.className = 'lbl';
+    div.textContent = d.text;
+    labelsEl.appendChild(div);
+    d.el = div;
+  });
+
+  let radius = 9.5, theta = Math.PI/4, phi = Math.PI/3.2;
+  let dragging = false, lastX=0, lastY=0;
+  function updateCam(){
+    camera.position.set(
+      radius*Math.sin(phi)*Math.sin(theta),
+      radius*Math.cos(phi),
+      radius*Math.sin(phi)*Math.cos(theta)
+    );
+    camera.lookAt(0,1.0,0);
+  }
+  updateCam();
+
+  stage.addEventListener('pointerdown', e=>{dragging=true; lastX=e.clientX; lastY=e.clientY; stage.style.cursor='grabbing';});
+  window.addEventListener('pointerup', ()=>{dragging=false; stage.style.cursor='grab';});
+  window.addEventListener('pointermove', e=>{
+    if(!dragging) return;
+    theta -= (e.clientX-lastX)*0.008;
+    phi = Math.min(Math.max(phi-(e.clientY-lastY)*0.008,0.5),1.15);
+    lastX=e.clientX; lastY=e.clientY;
+    updateCam();
+  });
+
+  function animate(){
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+    labelDefs.forEach(d=>{
+      const v = d.pos.clone().project(camera);
+      d.el.style.left = ((v.x+1)/2*W)+'px';
+      d.el.style.top = ((1-v.y)/2*H)+'px';
+      d.el.style.display = v.z > 1 ? 'none' : 'block';
+    });
+  }
+  animate();
+})();
+</script>
+</body>
+</html>
