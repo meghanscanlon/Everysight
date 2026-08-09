@@ -46,6 +46,18 @@
     color: var(--text-secondary);
   }
 
+  .lang-toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .lang-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
   .lang-toggle {
     display: flex;
     border: 1px solid var(--border);
@@ -222,9 +234,12 @@
       <h1 data-i18n="title">Booth Layout Spec</h1>
       <div class="subtitle" data-i18n="subtitle">For vendor quote &middot; Stand U-054 &middot; 27m&sup2; (6m &times; 4.5m) &middot; Hall 6</div>
     </div>
-    <div class="lang-toggle" role="group" aria-label="Language">
-      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
-      <button id="btn-fr" onclick="setLang('fr')">FR</button>
+    <div class="lang-toggle-wrap">
+      <span class="lang-label">Language / Langue:</span>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-fr" onclick="setLang('fr')">FR</button>
+      </div>
     </div>
   </div>
 
@@ -240,35 +255,35 @@
     <div id="labels"></div>
   </div>
   <div class="legend">
-    <span><span class="swatch" style="background:#378ADD"></span>East wall (inside, printed)</span>
-    <span><span class="swatch" style="background:#9C9990"></span>East wall (outside, null)</span>
-    <span><span class="swatch" style="background:#6A4FA0"></span>North wall (inside, confirmed)</span>
-    <span><span class="swatch" style="background:#5BAEEA"></span>Backlit logo sign</span>
-    <span><span class="swatch" style="background:#222"></span>TV</span>
-    <span><span class="swatch" style="background:#7F77DD"></span>SW counter</span>
-    <span><span class="swatch" style="background:#D4537E"></span>Barcelona chairs</span>
-    <span><span class="swatch" style="background:#C9A574"></span>Table + ottoman</span>
-    <span><span class="swatch" style="background:#EF9F27"></span>Glasses podiums</span>
+    <span><span class="swatch" style="background:#378ADD"></span><span data-i18n="leg1">East wall (inside, printed)</span></span>
+    <span><span class="swatch" style="background:#9C9990"></span><span data-i18n="leg2">East wall (outside, null)</span></span>
+    <span><span class="swatch" style="background:#6A4FA0"></span><span data-i18n="leg3">North wall (inside, confirmed)</span></span>
+    <span><span class="swatch" style="background:#5BAEEA"></span><span data-i18n="leg4">Backlit logo sign</span></span>
+    <span><span class="swatch" style="background:#222"></span><span data-i18n="leg5">TV</span></span>
+    <span><span class="swatch" style="background:#7F77DD"></span><span data-i18n="leg6">SW counter</span></span>
+    <span><span class="swatch" style="background:#D4537E"></span><span data-i18n="leg7">Barcelona chairs</span></span>
+    <span><span class="swatch" style="background:#C9A574"></span><span data-i18n="leg8">Table + ottoman</span></span>
+    <span><span class="swatch" style="background:#EF9F27"></span><span data-i18n="leg9">Glasses podiums</span></span>
   </div>
 
   <h2 data-i18n="h2-specs">Dimensions &amp; specs</h2>
   <table>
-    <tr><th>Element</th><th>Size</th><th>Notes</th></tr>
-    <tr><td>East wall</td><td>4.5m long, 2.5m tall</td><td>Print on inside face only. Outside face is null &mdash; it backs onto the venue wall, so finish doesn't matter.</td></tr>
-    <tr><td>Backlit logo sign</td><td>1.5m wide, 0.5m tall</td><td>Centered on the East wall, mounted on the top edge (2.5m&rarr;3.0m). Separate build element from the wall panel, not continuous with it. Backlit &mdash; lighting method (edge-lit vs. face-lit) TBD with vendor. Reference: the sign originally designed for the MIDO booth can be shared with the vendor as a starting point for this quote.</td></tr>
-    <tr><td>TV</td><td>50" (~1.11m &times; 0.62m)</td><td>Wall-mounted on East wall, interior face. Needs power + AV routing confirmed.</td></tr>
-    <tr><td>North wall</td><td>6m long, 2.5m tall</td><td>Print on inside face confirmed. Outside face treatment is an open question &mdash; see below.</td></tr>
-    <tr><td>SW counter</td><td>L-shaped, 1.8m + 1.3m legs, counter height (1.05m)</td><td>Pulled 0.3m in from the footing edge so guests step onto the carpet. Base needs closed storage for staff bags and laptops. Outside faces (west and south sides) will be printed.</td></tr>
-    <tr><td>Seating</td><td>4x chairs at Barcelona-chair scale (0.75m W &times; 0.76m D &times; 0.77m H, approx.), round table, ottoman</td><td>Centered on the North wall, two facing pairs across the table. <strong>Table and ottoman are FPO</strong> &mdash; pending conversation on available furniture.</td></tr>
-    <tr><td>Glasses podiums (x2)</td><td>~0.56m W &times; 0.46m D, 1.22m tall (approx.)</td><td>South portion of the East wall.</td></tr>
+    <tr><th data-i18n="th-element">Element</th><th data-i18n="th-size">Size</th><th data-i18n="th-notes">Notes</th></tr>
+    <tr><td data-i18n="r1-el">East wall</td><td data-i18n="r1-size">4.5m long, 2.5m tall</td><td data-i18n="r1-notes">Print on inside face only. Outside face is null &mdash; it backs onto the venue wall, so finish doesn't matter.</td></tr>
+    <tr><td data-i18n="r2-el">Backlit logo sign</td><td data-i18n="r2-size">1.5m wide, 0.5m tall</td><td data-i18n="r2-notes">Centered on the East wall, mounted on the top edge (2.5m&rarr;3.0m). Separate build element from the wall panel, not continuous with it. Backlit &mdash; lighting method (edge-lit vs. face-lit) TBD with vendor. Reference: the sign originally designed for the MIDO booth can be shared with the vendor as a starting point for this quote.</td></tr>
+    <tr><td data-i18n="r3-el">TV</td><td data-i18n="r3-size">50" (~1.11m &times; 0.62m)</td><td data-i18n="r3-notes">Wall-mounted on East wall, interior face. Needs power + AV routing confirmed.</td></tr>
+    <tr><td data-i18n="r4-el">North wall</td><td data-i18n="r4-size">6m long, 2.5m tall</td><td data-i18n="r4-notes">Print on inside face confirmed. Outside face treatment is an open question &mdash; see below.</td></tr>
+    <tr><td data-i18n="r5-el">SW counter</td><td data-i18n="r5-size">L-shaped, 1.8m + 1.3m legs, counter height (1.05m)</td><td data-i18n="r5-notes">Pulled 0.3m in from the footing edge so guests step onto the carpet. Base needs closed storage for staff bags and laptops. Outside faces (west and south sides) will be printed.</td></tr>
+    <tr><td data-i18n="r6-el">Seating</td><td data-i18n="r6-size">4x chairs at Barcelona-chair scale (0.75m W &times; 0.76m D &times; 0.77m H, approx.), round table, ottoman</td><td data-i18n="r6-notes">Centered on the North wall, two facing pairs across the table. <strong>Table and ottoman are FPO</strong> &mdash; pending conversation on available furniture.</td></tr>
+    <tr><td data-i18n="r7-el">Glasses podiums (x2)</td><td data-i18n="r7-size">~0.56m W &times; 0.46m D, 1.22m tall (approx.)</td><td data-i18n="r7-notes">South portion of the East wall.</td></tr>
   </table>
 
   <h2 data-i18n="h2-open">Open Questions</h2>
   <ul class="checklist">
-    <li><span class="tag open">Open</span> North wall outside face &mdash; print or leave blank? Pending confirmation on whether the adjacent open area sees real foot traffic or stays a dead zone.</li>
-    <li><span class="tag open">Open</span> Storage cabinet under the SW counter &mdash; needs closed storage for staff bags and laptops. Please quote a closed cabinet base with door.</li>
-    <li><span class="tag open">Open</span> Backlit sign lighting method &mdash; edge-lit vs. face-lit, and material options within budget.</li>
-    <li><span class="tag open">Open</span> Structural considerations &mdash; there may be structural requirements for this layout that we're not currently aware of. We're leaving it open that this layout may need slight alterations pending the vendor's structural review.</li>
+    <li><span class="tag open" data-i18n="tag-open">Open</span><span data-i18n="q1"> North wall outside face &mdash; print or leave blank? Pending confirmation on whether the adjacent open area sees real foot traffic or stays a dead zone.</span></li>
+    <li><span class="tag open" data-i18n="tag-open2">Open</span><span data-i18n="q2"> Storage cabinet under the SW counter &mdash; needs closed storage for staff bags and laptops. Please quote a closed cabinet base with door.</span></li>
+    <li><span class="tag open" data-i18n="tag-open3">Open</span><span data-i18n="q3"> Backlit sign lighting method &mdash; edge-lit vs. face-lit, and material options within budget.</span></li>
+    <li><span class="tag open" data-i18n="tag-open4">Open</span><span data-i18n="q4"> Structural considerations &mdash; there may be structural requirements for this layout that we're not currently aware of. We're leaving it open that this layout may need slight alterations pending the vendor's structural review.</span></li>
   </ul>
 </div>
 
@@ -392,18 +407,19 @@
   scene.add(tv);
 
   const labelDefs = [
-    {pos:new THREE.Vector3(2.85,1.3,0), text:"East wall (inside)"},
-    {pos:new THREE.Vector3(3.15,1.3,0), text:"East wall (outside, null)"},
-    {pos:new THREE.Vector3(3,wallH+signH+0.25,0), text:"Backlit sign"},
-    {pos:new THREE.Vector3(0,1.3,-2.1), text:"North wall (inside)"},
-    {pos:new THREE.Vector3(0,1.3,-2.4), text:"North wall (outside TBD)"},
-    {pos:new THREE.Vector3(-1.8,counterH+0.25,1.65), text:"SW counter"},
-    {pos:new THREE.Vector3(2.85,2.0,-1.0), text:"TV"}
+    {pos:new THREE.Vector3(2.85,1.3,0), key:"lbl-east-in", text:"East wall (inside)"},
+    {pos:new THREE.Vector3(3.15,1.3,0), key:"lbl-east-out", text:"East wall (outside, null)"},
+    {pos:new THREE.Vector3(3,wallH+signH+0.25,0), key:"lbl-sign", text:"Backlit sign"},
+    {pos:new THREE.Vector3(0,1.3,-2.1), key:"lbl-north-in", text:"North wall (inside)"},
+    {pos:new THREE.Vector3(0,1.3,-2.4), key:"lbl-north-out", text:"North wall (outside TBD)"},
+    {pos:new THREE.Vector3(-1.8,counterH+0.25,1.65), key:"lbl-counter", text:"SW counter"},
+    {pos:new THREE.Vector3(2.85,2.0,-1.0), key:"lbl-tv", text:"TV"}
   ];
+  window.__boothLabelDefs = labelDefs;
   labelDefs.forEach(d=>{
     const div = document.createElement('div');
     div.className = 'lbl';
-    div.textContent = d.text;
+    div.innerHTML = d.text;
     labelsEl.appendChild(div);
     d.el = div;
   });
@@ -463,8 +479,62 @@
   // French strings are not yet available; keys are wired up via data-i18n for when copy is ready.
   const translations = {
     fr: {
-      // Intentionally empty for now — populate with French copy when ready.
-      // Example once ready: "title": "Cahier des charges — Version 2"
+      "title": "Cahier des charges du stand",
+      "subtitle": "Pour devis fournisseur &middot; Stand U-054 &middot; 27m&sup2; (6m &times; 4,5m) &middot; Hall 6",
+      "h2-floorplan": "Plan de r&eacute;f&eacute;rence",
+      "floorplan-hint": "Stand U-054, 27m&sup2;. Les all&eacute;es B (ouest) et C (sud) sont des zones de passage confirm&eacute;es. La zone au nord n'est pas confirm&eacute;e &mdash; voir la note sur le mur nord ci-dessous.",
+      "h2-model": "L'agencement, en 3D",
+      "model-hint-top": "Cliquez et faites glisser pour faire pivoter.",
+      "h2-specs": "Dimensions et sp&eacute;cifications",
+      "th-element": "&Eacute;l&eacute;ment",
+      "th-size": "Taille",
+      "th-notes": "Remarques",
+      "r1-el": "Mur est",
+      "r1-size": "4,5m de long, 2,5m de haut",
+      "r1-notes": "Impression sur la face int&eacute;rieure uniquement. La face ext&eacute;rieure est neutre &mdash; elle est adoss&eacute;e au mur du site, la finition n'a donc pas d'importance.",
+      "r2-el": "Enseigne lumineuse",
+      "r2-size": "1,5m de large, 0,5m de haut",
+      "r2-notes": "Centr&eacute;e sur le mur est, mont&eacute;e sur le bord sup&eacute;rieur (2,5m&rarr;3,0m). &Eacute;l&eacute;ment de construction distinct du panneau mural, non continu avec celui-ci. R&eacute;troeclair&eacute;e &mdash; m&eacute;thode d'&eacute;clairage (bord ou face) &agrave; d&eacute;finir avec le fournisseur. R&eacute;f&eacute;rence : l'enseigne con&ccedil;ue &agrave; l'origine pour le stand MIDO peut &ecirc;tre partag&eacute;e avec le fournisseur comme point de d&eacute;part pour ce devis.",
+      "r3-el": "T&eacute;l&eacute;viseur",
+      "r3-size": "50 po (~1,11m &times; 0,62m)",
+      "r3-notes": "Fix&eacute; au mur est, face int&eacute;rieure. N&eacute;cessite une alimentation et un raccordement audiovisuel &agrave; confirmer.",
+      "r4-el": "Mur nord",
+      "r4-size": "6m de long, 2,5m de haut",
+      "r4-notes": "Impression confirm&eacute;e sur la face int&eacute;rieure. Le traitement de la face ext&eacute;rieure reste &agrave; d&eacute;finir &mdash; voir ci-dessous.",
+      "r5-el": "Comptoir sud-ouest",
+      "r5-size": "En L, branches de 1,8m + 1,3m, hauteur comptoir (1,05m)",
+      "r5-notes": "Retrait&eacute; de 0,3m par rapport au bord du stand afin que les visiteurs entrent sur la moquette. La base doit offrir un rangement ferm&eacute; pour les sacs et ordinateurs portables du personnel. Les faces ext&eacute;rieures (c&ocirc;t&eacute;s ouest et sud) seront imprim&eacute;es.",
+      "r6-el": "Zone d'assise",
+      "r6-size": "4 chaises de type Barcelona (0,75m L &times; 0,76m P &times; 0,77m H, environ), table ronde, pouf",
+      "r6-notes": "Centr&eacute;e sur le mur nord, deux paires face &agrave; face autour de la table. <strong>La table et le pouf sont provisoires (FPO)</strong> &mdash; en attente d'&eacute;change avec le fournisseur sur le mobilier disponible.",
+      "r7-el": "Pr&eacute;sentoirs &agrave; lunettes (x2)",
+      "r7-size": "~0,56m L &times; 0,46m P, 1,22m de haut (environ)",
+      "r7-notes": "Portion sud du mur est.",
+      "h2-open": "Questions en suspens",
+      "tag-open": "Ouvert",
+      "tag-open2": "Ouvert",
+      "tag-open3": "Ouvert",
+      "tag-open4": "Ouvert",
+      "q1": " Face ext&eacute;rieure du mur nord &mdash; imprim&eacute;e ou neutre ? En attente de confirmation quant &agrave; savoir si la zone ouverte adjacente re&ccedil;oit r&eacute;ellement du passage ou reste une zone morte.",
+      "q2": " Meuble de rangement sous le comptoir sud-ouest &mdash; doit offrir un rangement ferm&eacute; pour les sacs et ordinateurs portables du personnel. Merci de chiffrer une base avec porte ferm&eacute;e.",
+      "q3": " M&eacute;thode d'&eacute;clairage de l'enseigne lumineuse &mdash; &eacute;clairage par la tranche ou en fa&ccedil;ade, et options de mat&eacute;riaux dans le budget.",
+      "q4": " Contraintes structurelles &mdash; il pourrait exister des contraintes structurelles pour cet agencement dont nous n'avons pas connaissance actuellement. Nous laissons ouverte la possibilit&eacute; que cet agencement doive &ecirc;tre l&eacute;g&egrave;rement modifi&eacute; suite &agrave; l'examen structurel du fournisseur.",
+      "leg1": "Mur est (int&eacute;rieur, imprim&eacute;)",
+      "leg2": "Mur est (ext&eacute;rieur, neutre)",
+      "leg3": "Mur nord (int&eacute;rieur, confirm&eacute;)",
+      "leg4": "Enseigne lumineuse",
+      "leg5": "T&eacute;l&eacute;viseur",
+      "leg6": "Comptoir sud-ouest",
+      "leg7": "Chaises Barcelona",
+      "leg8": "Table + pouf",
+      "leg9": "Pr&eacute;sentoirs &agrave; lunettes",
+      "lbl-east-in": "Mur est (int&eacute;rieur)",
+      "lbl-east-out": "Mur est (ext&eacute;rieur, neutre)",
+      "lbl-sign": "Enseigne lumineuse",
+      "lbl-north-in": "Mur nord (int&eacute;rieur)",
+      "lbl-north-out": "Mur nord (ext&eacute;rieur, &agrave; d&eacute;finir)",
+      "lbl-counter": "Comptoir sud-ouest",
+      "lbl-tv": "T&eacute;l&eacute;viseur"
     }
   };
   const originalEn = {};
@@ -488,6 +558,14 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         el.innerHTML = translations.fr[key] || originalEn[key];
+      });
+    }
+
+    // Also switch the floating labels inside the 3D model
+    if (window.__boothLabelDefs) {
+      window.__boothLabelDefs.forEach(d => {
+        if (!d.el || !d.key) return;
+        d.el.innerHTML = (lang === 'fr' && translations.fr[d.key]) ? translations.fr[d.key] : d.text;
       });
     }
   }
